@@ -98,7 +98,7 @@
 (()=>{
   'use strict';
   const STORE_KEY='hakodate-aomori-journal-v1';
-  const VERSION='1.8';
+  const VERSION='1.9';
   const maps=(q)=>'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(q);
   const legacyImagePaths={"https://www.visit-hokkaido.jp/lsc/upfile/spot/0001/1178/11178_3_l.jpg":"images/image-01.jpg","https://storage.googleapis.com/studio-design-asset-files/projects/6kq9zZ3Lap/s-2000x1334_v-frms_webp_9a38eacf-789e-42ef-83ce-1beb2b61a182_small.webp":"images/image-02.webp","https://upload.wikimedia.org/wikipedia/commons/6/6a/Hakodate-Airport-02.jpg":"images/image-03.jpg","https://www.jr-inn.jp/hakodate/img/rooms/room2.png":"images/image-04.png","https://img.retty.me/img_repo/l/01/20622696.jpg":"images/image-05.jpg","https://hakodate-kankou.com/media/2021/10/IMG_3716.jpg":"images/image-06.jpg","https://www.hakodate.travel/en/wp-content/uploads/2022/11/Hakodate_Hachimangu_Shrine-2-1024x768.jpg":"images/image-07.jpg","https://sports-hakodate.jp/images/hakoreco08_img.png":"images/image-08.png","https://static.gltjp.com/glt/data/article/12000/11745/20180205_191642_518a03c5_w1920.webp":"images/image-09.webp","https://images.locationscout.net/2022/01/mt-hakodate-observatory-hokkaido-japan-japan-p15f.webp?h=1400&q=83":"images/image-10.jpg","https://static.gltjp.com/glt/data/article/21000/20462/20231008_112414_7f4bdea9_w1920.webp":"images/image-11.webp","https://aomori-tourism.com/lsc/upfile/spot/0000/1664/1664_104_m.jpg":"images/image-12.jpg","https://cdn-ak.f.st-hatena.com/images/fotolife/t/tatebayashihappy/20191022/20191022200828.jpg":"images/image-13.jpg","https://my10.jp/images/sannai-maruyama-ruins-01.jpg":"images/image-14.jpg","https://hoshinoresorts.com/jp/sp/noresoreaomoritabi_campaign/assets/images/aomoritabi/article/post1/section_4-1.jpg":"images/image-15.jpg","https://travel.rakuten.com/contents/sites/contents/files/styles/max_1300x1300/public/2025-05/aomori-city_13.jpg?itok=wgPWxkEq":"images/image-15.jpg","https://cdn-ak.f.st-hatena.com/images/fotolife/m/masa-muro/20230927/20230927180733.jpg":"images/image-17.jpg","https://aomori-tourism.com/lsc/api/photo/?src=8262":"images/image-18.jpg","https://aomori-tourism.com/lsc/upfile/spot/0000/0810/810_1_l.jpg":"images/image-18.jpg","https://aomori-tourism.com/lsc/api/photo/?src=1038":"images/image-20.jpg","https://aomori-tourism.com/lsc/upfile/spot/0000/9387/9387_1_l.jpg":"images/image-21.jpg","https://cdn.jeepe.jp/uploads/public_image/image/1791/normal_aa06acd2-95dc-460e-b139-a95a9d126e23.jpg":"images/image-22.jpg","https://assets.st-note.com/production/uploads/images/175464346/rectangle_large_type_2_3ee8b32c2c163ae1afe06c818c4b8a50.jpeg?fit=bounds&height=2000&quality=85&width=2000":"images/image-23.jpg","https://rimage.gnst.jp/livejapan.com/public/article/detail/a/30/00/a3000038/img/en/a3000038_parts_5d428edb34244.jpg?20200721194403=&q=80":"images/image-24.jpg","https://img.travel.rakuten.co.jp/share/HOTEL/187620/187620.jpg":"images/image-25.jpg","https://aomori-tourism.com/lsc/upfile/articleDetail/0000/2282/2282_3_l.jpg":"images/image-26.jpg","https://graceblog.tw/wp-content/uploads/2023/01/goryokaku-tower-8210.jpg":"images/image-27.jpg","https://en.kantaro-hakodate.com/images/index_content_pic06.jpg":"images/image-08.png","https://www.visit-hokkaido.jp/lsc/upfile/spot/0001/0300/10300_6_l.jpg":"images/image-29.jpg","https://media.hoshinoresorts.com/image/authenticated/s--KQrTr4vW--/c_fill%2Cg_auto%2Ch_630%2Cw_1200/f_auto%2Cq_auto/v1728956687/056_%E5%86%AC_%E6%B9%96%E6%9C%88%E6%A9%8B%E3%81%A8%E9%A7%92%E3%82%B1%E5%B2%B3_fra5wx.jpg":"images/image-30.jpg","https://hakodate-kankou.com/media/2021/10/IMG_3694-1.jpg":"images/image-31.jpg","https://www.visit-hokkaido.jp/lsc/upfile/courseDetail/0000/1101/1101_1_l.jpg":"images/image-32.jpg"};
   function localizeStoredImages(days){for(const day of days||[])for(const item of day.items||[])if(legacyImagePaths[item.image])item.image=legacyImagePaths[item.image]}
@@ -109,15 +109,15 @@
       {time:'12:00',name:'搭機前往函館',place:'桃園國際機場',transport:'航班與登機時間以機票及航空公司通知為準。',mapQuery:'Taoyuan International Airport'},
       {time:'16:30',name:'抵達函館機場',place:'函館空港',transport:'入境與領行李後，國內線航廈 1 號出口附近搭機場巴士；PDF 記載約 ¥700、車程約 20 分鐘，班次依現場公告。',mapQuery:'Hakodate Airport'},
       {time:'18:00',name:'JR INN Hakodate 入住、休息',place:'JR INN Hakodate',transport:'函館站旁；住宿 12/12–12/14，12/14 退房。',mapQuery:'JR INN Hakodate',image:'images/image-04.png'},
-      {time:'19:00',name:'函館站周邊晚餐',place:'大門橫丁 函館',transport:'可選大門橫丁龍鳳黃金鹽味拉麵、燒鳥或湯咖哩；依抵達時間與店家營業狀況決定。',mapQuery:'Daimon Yokocho Hakodate',image:'images/image-01.jpg'}]},
+      {time:'19:00',name:'函館站周邊晚餐',place:'大門橫丁 函館',transport:'可選大門橫丁龍鳳黃金鹽味拉麵、燒鳥或湯咖哩；依抵達時間與店家營業狀況決定。',mapQuery:'Daimon Yokocho Hakodate',image:'images/pdf/day12-dinner.jpg'}]},
     {id:'d1213',date:'2026-12-13',title:'函館八幡宮・元町・函館山夜景',memo:'依 PDF 安排住三吉神社、函館八幡宮、天麩羅まつ本、元町與函館山。住宿：JR INN Hakodate。日落與纜車營運依天候公告調整。',items:[
       {time:'08:00',name:'長谷川商店早餐',place:'長谷川商店 函館',transport:'早餐選項；出發前確認營業狀況。',mapQuery:'Hasegawa Store Hakodate'},
-      {time:'09:30',name:'住三吉神社',place:'住三吉神社',transport:'從飯店搭計程車直達，減少清晨步行；冬季路面結冰，預留交通時間。',mapQuery:'Sumiyoshi Shrine Hakodate',image:'images/image-07.jpg'},
-      {time:'10:30',name:'函館八幡宮',place:'函館八幡宮',transport:'參拜後建議搭計程車前往函館八幡宮，不把兩座神社之間的坡路排成連續步行；境內階梯可能積雪。',mapQuery:'Hakodate Hachimangu'},
+      {time:'09:30',name:'住三吉神社',place:'住三吉神社',transport:'從飯店搭計程車直達，減少清晨步行；冬季路面結冰，預留交通時間。',mapQuery:'Sumiyoshi Shrine Hakodate',image:'images/pdf/day13-sumiyoshi.jpg'},
+      {time:'10:30',name:'函館八幡宮',place:'函館八幡宮',transport:'參拜後建議搭計程車前往函館八幡宮，不把兩座神社之間的坡路排成連續步行；境內階梯可能積雪。',mapQuery:'Hakodate Hachimangu',image:'images/pdf/day13-hachimangu.jpg'},
       {time:'12:00',name:'午餐｜天麩羅まつ本',place:'天麩羅 まつ本 函館',transport:'PDF 指定午餐店，位於十字街周邊；確認營業時間及是否需預約。',mapQuery:'天麩羅 まつ本 函館'},
-      {time:'13:00',name:'搭車到元町高處，步行下坡逛教會群・八幡坂',place:'元町公園 函館',transport:'午餐後搭計程車到元町公園／舊函館區公會堂附近作為高處起點，再逛公會堂與教會群，沿八幡坂往港邊下行至末廣町。船見坂改為有體力再加走，不必連走多條坡道；冬季仍要注意路面結冰。',mapQuery:'Motomachi Park Hakodate',image:'images/image-09.webp'},
+      {time:'13:00',name:'搭車到元町高處，步行下坡逛教會群・八幡坂',place:'元町公園 函館',transport:'午餐後搭計程車到元町公園／舊函館區公會堂附近作為高處起點，再逛公會堂與教會群，沿八幡坂往港邊下行至末廣町。船見坂改為有體力再加走，不必連走多條坡道；冬季仍要注意路面結冰。',mapQuery:'Motomachi Park Hakodate',image:'images/pdf/day13-hachimanzaka.jpg'},
       {time:'15:00',name:'從港邊搭車前往纜車山麓站',place:'函館山纜車山麓站',transport:'元町下坡散步結束後，從末廣町／明治館一帶搭纜車接駁巴士或計程車到「ロープウェイ前」，避免再走上坡；出發前確認當日接駁班次。',mapQuery:'Hakodate Ropeway Station'},
-      {time:'15:30',name:'函館山展望台・日落與夜景',place:'函館山纜車',transport:'搭纜車上山，預留排隊時間；PDF 預估日落約 16:07，實際以當日日落與纜車營運公告為準。',mapQuery:'Mount Hakodate Ropeway',image:'images/image-10.jpg'},
+      {time:'15:30',name:'函館山展望台・日落與夜景',place:'函館山纜車',transport:'搭纜車上山，預留排隊時間；PDF 預估日落約 16:07，實際以當日日落與纜車營運公告為準。',mapQuery:'Mount Hakodate Ropeway',image:'images/pdf/day13-nightview.jpg'},
       {time:'19:00',name:'晚餐｜五島軒',place:'五島軒 函館',transport:'PDF 建議晚餐；確認分店、營業時間及交通。',mapQuery:'Gotoken Hakodate'}]},
     {id:'d1214',date:'2026-12-14',title:'函館 → 弘前・弘前城公園',memo:'住宿：ReLabo Medical Spa & Stay（12/14–12/16）。PDF 班次為函館 10:21 Liner、新函館北斗 10:53 新幹線、12:20 新青森轉奧羽本線，約 12:59 抵弘前；班次以出發前 JR 時刻表為準。',items:[
       {time:'07:30',name:'JR INN 早餐、退房',place:'JR INN Hakodate',transport:'整理行李並前往函館站。',mapQuery:'JR INN Hakodate'},
@@ -125,39 +125,40 @@
       {time:'10:53–11:50',name:'北海道新幹線 Hayabusa 18',place:'新青森站',transport:'新函館北斗至新青森；核對指定席及當日班表。',mapQuery:'Shin-Aomori Station'},
       {time:'12:20–12:59',name:'JR 奧羽本線至弘前',place:'弘前站',transport:'抵達後寄放行李；再前往弘前公園。',mapQuery:'Hirosaki Station'},
       {time:'13:30',name:'大正浪漫喫茶室午餐／蘋果派',place:'大正浪漫喫茶室 弘前',transport:'PDF 建議在弘前公園附近用餐；確認店家營業與候位。',mapQuery:'Taisho Roman Tea Room Hirosaki',image:'images/image-12.jpg'},
-      {time:'15:00',name:'弘前城・弘前公園',place:'弘前公園',transport:'冬季日落早，按天候安排公園散步與拍照。',mapQuery:'Hirosaki Castle Park',image:'images/image-13.jpg'},
+      {time:'15:00',name:'弘前城・弘前公園',place:'弘前公園',transport:'冬季日落早，按天候安排公園散步與拍照。',mapQuery:'Hirosaki Castle Park',image:'images/pdf/day14-hirosaki-castle.jpg'},
       {time:'17:00',name:'晚餐後前往青森入住',place:'青森市',transport:'PDF 提供法式料理、燒肉或回青森用餐等選項；回青森入住 ReLabo。',mapQuery:'Aomori Station'}]},
     {id:'d1215',date:'2026-12-15',title:'八甲田樹冰・奧入瀨溪・十和田湖',memo:'住宿：ReLabo Medical Spa & Stay。依 PDF：08:20 青森站西口集合，09:30 八甲田纜車、11:45 奧入瀨溪、14:00 十和田湖、18:00 回青森。此日跨景點交通需事先確認接駁／包車安排與冬季道路狀況。',items:[
       {time:'07:00',name:'早餐、前往集合地點',place:'青森站',transport:'早餐後帶好冬季裝備；PDF 集合點為青森站西口站前廣場。',mapQuery:'Aomori Station West Exit'},
       {time:'08:20',name:'青森站西口集合出發',place:'青森站西口站前廣場',transport:'PDF 行程列出的集合時間；請確認交通方式、預約與接送細節。',mapQuery:'Aomori Station West Exit'},
-      {time:'09:30',name:'八甲田纜車・樹冰',place:'八甲田纜車',transport:'搭纜車及觀景；強風、能見度或設備狀況可能影響營運，依官方公告調整。',mapQuery:'Hakkoda Ropeway',image:'images/image-14.jpg'},
-      {time:'11:45',name:'奧入瀨溪',place:'奧入瀨溪流',transport:'冬季步道與道路狀況需現場確認；依接駁安排停留，勿擅自進入封閉路段。',mapQuery:'Oirase Gorge',image:'images/image-15.jpg'},
-      {time:'14:00',name:'十和田湖、午餐自理',place:'十和田湖',transport:'PDF 列為午餐自理；確認可用餐地點及返程接駁。',mapQuery:'Lake Towada',image:'images/image-17.jpg'},
+      {time:'09:30',name:'八甲田纜車・樹冰',place:'八甲田纜車',transport:'搭纜車及觀景；強風、能見度或設備狀況可能影響營運，依官方公告調整。',mapQuery:'Hakkoda Ropeway',image:'images/pdf/day15-hakkoda.jpg'},
+      {time:'11:45',name:'奧入瀨溪',place:'奧入瀨溪流',transport:'冬季步道與道路狀況需現場確認；依接駁安排停留，勿擅自進入封閉路段。',mapQuery:'Oirase Gorge',image:'images/pdf/day15-oirase.jpg'},
+      {time:'14:00',name:'十和田湖、午餐自理',place:'十和田湖',transport:'PDF 列為午餐自理；確認可用餐地點及返程接駁。',mapQuery:'Lake Towada',image:'images/pdf/day15-towada.jpg'},
       {time:'18:00',name:'返回青森站西口',place:'青森站西口',transport:'返程時間依冬季路況及交通安排調整。',mapQuery:'Aomori Station West Exit'},
       {time:'19:00',name:'青森晚餐、返回飯店',place:'青森市',transport:'回 ReLabo 休息。',mapQuery:'Aomori Station'}]},
     {id:'d1216',date:'2026-12-16',title:'鶴之舞橋・津輕火爐列車',memo:'退房並將行李寄放 Dormy Inn Aomori。依 PDF 轉乘青森→川部→陸奧鶴田，計程車往返鶴之舞橋，再由五所川原搭 14:40 火爐列車至金木、參觀斜陽館；班次與計程車務必事先核對。住宿：Dormy Inn Aomori（12/16–12/18）。',items:[
       {time:'07:00',name:'飯店早餐、退房並寄放行李',place:'ReLabo Medical Spa & Stay',transport:'前往青森站後搭車；行李寄放於 Dormy Inn 或車站置物櫃，先確認寄放安排。',mapQuery:'ReLabo Medical Spa & Stay Aomori'},
       {time:'09:52–10:27',name:'青森 → 川部（JR 奧羽本線）',place:'川部站',transport:'PDF 記載車資約 ¥620；轉乘時間短，出發前核對月台及班次。',mapQuery:'Kawabe Station'},
       {time:'10:37–10:57',name:'川部 → 陸奧鶴田（JR 五能線）',place:'陸奧鶴田站',transport:'PDF 記載車資約 ¥350；抵站後搭預約計程車前往鶴之舞橋。',mapQuery:'Mutsu-Tsuruda Station'},
-      {time:'11:30',name:'鶴之舞橋',place:'鶴之舞橋',transport:'PDF 建議計程車約 10 分鐘，往返各預留約 ¥2,000；務必事先預約回程。',mapQuery:'Tsuru no Mai Bridge',image:'images/image-18.jpg'},
+      {time:'11:30',name:'鶴之舞橋',place:'鶴之舞橋',transport:'PDF 建議計程車約 10 分鐘，往返各預留約 ¥2,000；務必事先預約回程。',mapQuery:'Tsuru no Mai Bridge',image:'images/pdf/day16-tsurumaibridge.jpg'},
       {time:'13:17–13:24',name:'陸奧鶴田 → 五所川原',place:'五所川原站',transport:'PDF 記載五能線班次及車資約 ¥200；到站後步行前往津輕五所川原站。',mapQuery:'Goshogawara Station'},
       {time:'13:30',name:'五所川原購票、午餐',place:'津輕五所川原站',transport:'預留購買火爐列車指定券及簡單午餐的時間。',mapQuery:'Tsugaru-Goshogawara Station'},
-      {time:'14:40–15:05',name:'津輕火爐列車至金木',place:'津輕五所川原站',transport:'PDF 記載車資約 ¥1,560（乘車券及暖爐列車券）；依當日營運與售票公告確認。',mapQuery:'Tsugaru Railway Stove Train',image:'images/image-20.jpg'},
-      {time:'15:05',name:'太宰治紀念館「斜陽館」',place:'斜陽館 金木',transport:'PDF 安排下車後參觀；留意冬季閉館時間與回程班次。',mapQuery:'Shayokan Kanagi',image:'images/image-21.jpg'},
+      {time:'14:40–15:05',name:'津輕火爐列車至金木',place:'津輕五所川原站',transport:'PDF 記載車資約 ¥1,560（乘車券及暖爐列車券）；依當日營運與售票公告確認。',mapQuery:'Tsugaru Railway Stove Train',image:'images/pdf/day16-stove-train.jpg'},
+      {time:'15:05',name:'太宰治紀念館「斜陽館」',place:'斜陽館 金木',transport:'PDF 安排下車後參觀；留意冬季閉館時間與回程班次。',mapQuery:'Shayokan Kanagi',image:'images/pdf/day16-shayokan.jpg'},
       {time:'16:51–18:50',name:'返回五所川原、巴士回青森',place:'青森站',transport:'PDF 列有金木回程列車及 17:38–18:50 巴士；請確認當日班次。',mapQuery:'Aomori Station'}]},
     {id:'d1217',date:'2026-12-17',title:'八戶蕪島神社・八食中心',memo:'住宿：Dormy Inn Aomori。PDF 建議 08:24 青森→新青森、08:37 新幹線至八戶，轉八戶線往鮫站；晚餐預計 19:00 燒肉牛舌大順（需確認／預約）。列車時刻以出發前查詢為準。',items:[
       {time:'06:30',name:'Dormy Inn 早餐',place:'Dormy Inn Aomori',transport:'早餐後前往青森站。',mapQuery:'Dormy Inn Aomori'},
       {time:'08:24–09:04',name:'青森 → 新青森 → 八戶',place:'八戶站',transport:'PDF 建議奧羽本線接北海道／東北新幹線；預留轉乘時間。',mapQuery:'Hachinohe Station'},
       {time:'09:29–09:50',name:'八戶線至鮫站',place:'鮫站',transport:'PDF 列載建議班次；依當日列車時刻調整。',mapQuery:'Same Station Hachinohe'},
-      {time:'10:10',name:'蕪島神社',place:'蕪島神社',transport:'從鮫站前往神社；PDF 建議參拜後再返回八戶站方向。',mapQuery:'Kabushima Shrine',image:'images/image-22.jpg'},
+      {time:'10:10',name:'蕪島神社',place:'蕪島神社',transport:'從鮫站前往神社；PDF 建議參拜後再返回八戶站方向。',mapQuery:'Kabushima Shrine',image:'images/pdf/day17-kabushima.jpg'},
       {time:'11:29–12:42',name:'鮫 → 八戶 → 八食中心',place:'八食中心',transport:'依 PDF 班次回八戶站，再轉線至八食中心；車資及接駁以現場為準。',mapQuery:'Hasshoku Center',image:'images/image-23.jpg'},
       {time:'12:45',name:'八食中心海鮮午餐',place:'八食中心',transport:'用餐與採買；確認市場營業時間及返回車站的交通。',mapQuery:'Hasshoku Center Hachinohe'},
       {time:'14:55–17:04',name:'八戶 → 新青森 → 青森',place:'青森站',transport:'PDF 列有 14:55 或 15:40 八食中心接駁選項，之後搭新幹線及奧羽本線返回。',mapQuery:'Aomori Station'},
-      {time:'19:00',name:'晚餐｜燒肉牛舌大順',place:'燒肉 牛舌 大順',transport:'PDF 註記預約 19:00；出發前確認訂位、營業日及地址。',mapQuery:'Yakiniku Daijun Aomori'}]},
+      {time:'19:00',name:'晚餐｜燒肉牛舌大順',place:'燒肉 牛舌 大順',transport:'PDF 註記預約 19:00；出發前確認訂位、營業日及地址。',mapQuery:'Yakiniku Daijun Aomori',image:'images/pdf/day17-yakiniku.jpg'}]},
     {id:'d1218',date:'2026-12-18',title:'青森市區・聖誕市集・返回函館',memo:'住宿：JR INN Hakodate（12/18–12/20）。依 PDF 早上參拜善知鳥神社、廣田神社與金生稻荷，逛 A-FACTORY 後搭 15:31 新幹線至新函館北斗，再轉函館 Liner；請預留購物及轉乘時間。',items:[
       {time:'07:00',name:'喫茶萬（Maron）早餐',place:'喫茶萬 青森',transport:'PDF 建議早餐店；確認營業及到站交通。',mapQuery:'Kissaten Maron Aomori'},
-      {time:'09:00',name:'善知鳥神社',place:'善知鳥神社',transport:'市區參拜；之後回飯店取行李、辦理退房。',mapQuery:'Utou Shrine Aomori',image:'images/image-24.jpg'},
-      {time:'10:30',name:'廣田神社・金生稻荷',place:'廣田神社 青森',transport:'PDF 安排兩處參拜，依現場開放時間調整。',mapQuery:'Hirota Shrine Aomori',image:'images/image-25.jpg'},
+      {time:'09:00',name:'善知鳥神社',place:'善知鳥神社',transport:'市區參拜；之後回飯店取行李、辦理退房。',mapQuery:'Utou Shrine Aomori',image:'images/pdf/day18-utou-shrine.jpg'},
+      {time:'10:30',name:'廣田神社・金生稻荷',place:'廣田神社 青森',transport:'PDF 安排兩處參拜，依現場開放時間調整。',mapQuery:'Hirota Shrine Aomori',image:'images/pdf/day18-hirota-shrine.jpg'},
+      {time:'10:50',name:'金生稻荷神社',place:'金生稻荷神社 青森',transport:'接續參拜，停留時間依現場開放狀況安排。',mapQuery:'Kinsen Inari Shrine Aomori',image:'images/pdf/day18-inari-shrine.jpg'},
       {time:'11:30',name:'A-FACTORY 採買',place:'A-FACTORY 青森',transport:'海港旁伴手禮商場；注意營業時間並留出取行李時間。',mapQuery:'A-FACTORY Aomori',image:'images/a-factory-aomori.jpg'},
       {time:'12:30',name:'午餐／青森市區',place:'青森市區',transport:'PDF 提供天丼、扇貝燒或古川市場等選項；按時間與營業狀況選擇。',mapQuery:'Aomori seafood lunch'},
       {time:'15:15',name:'前往新青森站',place:'新青森站',transport:'提早到站辦理乘車，預留取票及進站時間。',mapQuery:'Shin-Aomori Station'},
@@ -167,21 +168,21 @@
     {id:'d1219',date:'2026-12-19',title:'大沼公園・五稜郭・函館市區',memo:'住宿：JR INN Hakodate。PDF 安排早上世壽屋早餐、搭特急北斗往返大沼公園，下午五稜郭及六花亭；列車班次與冬季步道狀況出發前確認。',items:[
       {time:'09:00',name:'世壽屋早餐',place:'世壽屋 函館',transport:'PDF 建議早餐；確認營業時間。',mapQuery:'Seyuya Hakodate'},
       {time:'10:45–11:13',name:'函館 → 大沼公園（北斗 9）',place:'大沼公園站',transport:'PDF 記載特急班次；依出發前 JR 時刻表確認。',mapQuery:'Onuma Koen Station'},
-      {time:'11:20',name:'大沼公園散策',place:'大沼公園',transport:'依冬季除雪及開放狀況安排短程散步，勿預設環湖路線可通行。',mapQuery:'Onuma Park Hokkaido',image:'images/image-27.jpg'},
-      {time:'12:00',name:'午餐｜Country Kitchen WALD',place:'Country Kitchen WALD',transport:'PDF 建議午餐地點；確認冬季營業時間及交通。',mapQuery:'Country Kitchen WALD Onuma'},
+      {time:'11:20',name:'大沼公園散策',place:'大沼公園',transport:'依冬季除雪及開放狀況安排短程散步，勿預設環湖路線可通行。',mapQuery:'Onuma Park Hokkaido',image:'images/pdf/day19-onuma.jpg'},
+      {time:'12:00',name:'午餐｜Country Kitchen WALD',place:'Country Kitchen WALD',transport:'PDF 建議午餐地點；確認冬季營業時間及交通。',mapQuery:'Country Kitchen WALD Onuma',image:'images/pdf/day19-wald.jpg'},
       {time:'14:16–14:40',name:'大沼公園 → 函館（北斗 10）',place:'函館站',transport:'PDF 記載回程特急；班次以當日為準。',mapQuery:'Hakodate Station'},
-      {time:'15:20',name:'五稜郭公園、六花亭',place:'五稜郭公園',transport:'從函館站搭市電／巴士至五稜郭一帶，步行遊覽公園及六花亭；留意冬季日落時間。',mapQuery:'Goryokaku Park Hakodate',image:'images/image-29.jpg'},
+      {time:'15:20',name:'五稜郭公園、六花亭',place:'五稜郭公園',transport:'從函館站搭市電／巴士至五稜郭一帶，步行遊覽公園及六花亭；留意冬季日落時間。',mapQuery:'Goryokaku Park Hakodate',image:'images/pdf/day19-goryokaku.jpg'},
       {time:'19:00',name:'函館晚餐',place:'函館市區',transport:'PDF 建議奧芝商店或函太郎；確認分店營業及候位。',mapQuery:'Hakodate Okushiba Shoten'},
       {time:'21:00',name:'返回飯店休息',place:'JR INN Hakodate',transport:'隔天退房返台。',mapQuery:'JR INN Hakodate'}]},
     {id:'d1220',date:'2026-12-20',title:'湯倉神社・函館機場・返台',memo:'住宿退房：JR INN Hakodate（12/18–12/20）。PDF 摘要列湯倉神社、函館機場、桃園機場；原有航班為 18:00 起飛，預留交通與報到時間。PDF 第 37 頁的青森行程與摘要、住宿安排衝突，故此處按摘要及返台航班安排。',items:[
       {time:'07:00',name:'JR INN 早餐、退房前整理',place:'JR INN Hakodate',transport:'整理行李並辦理退房；可先詢問飯店是否能暫存行李。',mapQuery:'JR INN Hakodate'},
-      {time:'08:30',name:'函館朝市',place:'函館朝市',transport:'採買早餐或伴手禮；控制停留時間。',mapQuery:'Hakodate Morning Market',image:'images/market-hakodate.jpg'},
+      {time:'08:30',name:'函館朝市',place:'函館朝市',transport:'採買早餐或伴手禮；控制停留時間。',mapQuery:'Hakodate Morning Market',image:'images/pdf/day20-market.jpg'},
       {time:'上午',name:'湯倉神社',place:'湯倉神社 函館',transport:'按 PDF 摘要安排；從市區前往並留意冬季交通，回飯店取行李後前往機場。',mapQuery:'Yukura Shrine Hakodate',image:'images/image-30.jpg'},
-      {time:'14:00前後',name:'函館站前往函館機場',place:'函館空港',transport:'PDF 記載機場巴士約 ¥700、車程約 20 分鐘，參考班次 14:20／15:20；以 18:00 航班建議提早到機場，並核對當日班次。',mapQuery:'Hakodate Airport'},
+      {time:'14:00前後',name:'函館站前往函館機場',place:'函館空港',transport:'PDF 記載機場巴士約 ¥700、車程約 20 分鐘，參考班次 14:20／15:20；以 18:00 航班建議提早到機場，並核對當日班次。',mapQuery:'Hakodate Airport',image:'images/pdf/day20-airport-map.jpg'},
       {time:'18:00',name:'函館起飛、返回桃園',place:'函館空港',transport:'航班與報到時間依機票及航空公司通知辦理。',mapQuery:'Hakodate Airport'}]}
   ];
   function applyPdfItinerary(days){for(const day of days||[]){const source=initialDays.find(x=>x.id===day.id);if(source){day.title=source.title;day.memo=source.memo;day.items=structuredClone(source.items)}}}
-  const managedItineraryImages=new Set(["images/a-factory-aomori.jpg","images/image-01.jpg","images/image-02.webp","images/image-03.jpg","images/image-04.png","images/image-05.jpg","images/image-06.jpg","images/image-07.jpg","images/image-08.png","images/image-09.webp","images/image-10.jpg","images/image-11.webp","images/image-12.jpg","images/image-13.jpg","images/image-14.jpg","images/image-15.jpg","images/image-17.jpg","images/image-18.jpg","images/image-20.jpg","images/image-21.jpg","images/image-22.jpg","images/image-23.jpg","images/image-24.jpg","images/image-25.jpg","images/image-26.jpg","images/image-27.jpg","images/image-29.jpg","images/image-30.jpg","images/image-31.jpg","images/image-32.jpg","images/kantaro-sushi.jpg","images/market-hakodate.jpg","images/stay-jrinn-lounge.jpg","images/stay-relabo-exterior.webp"]);
+  const managedItineraryImages=new Set(["images/a-factory-aomori.jpg","images/image-01.jpg","images/image-02.webp","images/image-03.jpg","images/image-04.png","images/image-05.jpg","images/image-06.jpg","images/image-07.jpg","images/image-08.png","images/image-09.webp","images/image-10.jpg","images/image-11.webp","images/image-12.jpg","images/image-13.jpg","images/image-14.jpg","images/image-15.jpg","images/image-17.jpg","images/image-18.jpg","images/image-20.jpg","images/image-21.jpg","images/image-22.jpg","images/image-23.jpg","images/image-24.jpg","images/image-25.jpg","images/image-26.jpg","images/image-27.jpg","images/image-29.jpg","images/image-30.jpg","images/image-31.jpg","images/image-32.jpg","images/kantaro-sushi.jpg","images/market-hakodate.jpg","images/stay-jrinn-lounge.jpg","images/stay-relabo-exterior.webp","images/pdf/day12-dinner.jpg","images/pdf/day13-sumiyoshi.jpg","images/pdf/day13-hachimangu.jpg","images/pdf/day13-hachimanzaka.jpg","images/pdf/day13-nightview.jpg","images/pdf/day14-hirosaki-castle.jpg","images/pdf/day15-hakkoda.jpg","images/pdf/day15-oirase.jpg","images/pdf/day15-towada.jpg","images/pdf/day16-tsurumaibridge.jpg","images/pdf/day16-stove-train.jpg","images/pdf/day16-shayokan.jpg","images/pdf/day17-kabushima.jpg","images/pdf/day17-yakiniku.jpg","images/pdf/day18-utou-shrine.jpg","images/pdf/day18-hirota-shrine.jpg","images/pdf/day18-inari-shrine.jpg","images/pdf/day19-onuma.jpg","images/pdf/day19-wald.jpg","images/pdf/day19-goryokaku.jpg","images/pdf/day20-market.jpg","images/pdf/day20-airport-map.jpg"]);
   function applyStayInfo(days){
     const stayNotes={
       d1212:'住宿：JR INN Hakodate（12/12–12/14，2 晚）。',d1213:'住宿：JR INN Hakodate（12/12–12/14，2 晚）。',
@@ -206,6 +207,17 @@
   function upgradeItineraryImages(days){
     localizeStoredImages(days);
     const photos=[
+      [/函館站周邊晚餐/,'images/pdf/day12-dinner.jpg'],
+      [/住三吉神社/,'images/pdf/day13-sumiyoshi.jpg'],[/函館八幡宮/,'images/pdf/day13-hachimangu.jpg'],
+      [/搭車到元町高處|教會群.*八幡坂/,'images/pdf/day13-hachimanzaka.jpg'],[/函館山展望台/,'images/pdf/day13-nightview.jpg'],
+      [/弘前城/,'images/pdf/day14-hirosaki-castle.jpg'],[/八甲田纜車/,'images/pdf/day15-hakkoda.jpg'],
+      [/奧入瀨溪/,'images/pdf/day15-oirase.jpg'],[/十和田湖/,'images/pdf/day15-towada.jpg'],
+      [/鶴之舞橋/,'images/pdf/day16-tsurumaibridge.jpg'],[/津輕火爐列車/,'images/pdf/day16-stove-train.jpg'],[/斜陽館/,'images/pdf/day16-shayokan.jpg'],
+      [/蕪島神社/,'images/pdf/day17-kabushima.jpg'],[/燒肉牛舌大順/,'images/pdf/day17-yakiniku.jpg'],
+      [/善知鳥神社/,'images/pdf/day18-utou-shrine.jpg'],[/廣田神社/,'images/pdf/day18-hirota-shrine.jpg'],
+      [/金生稻荷神社/,'images/pdf/day18-inari-shrine.jpg'],[/大沼公園散策/,'images/pdf/day19-onuma.jpg'],
+      [/Country Kitchen WALD/,'images/pdf/day19-wald.jpg'],[/五稜郭公園/,'images/pdf/day19-goryokaku.jpg'],
+      [/函館朝市/,'images/pdf/day20-market.jpg'],[/函館站前往函館機場/,'images/pdf/day20-airport-map.jpg'],
       [/大門橫丁|龍鳳黃金鹽味/, 'images/image-01.jpg'],[/HAKOViVA/, 'images/image-02.webp'],
       [/世壽屋/, 'images/image-05.jpg'],[/住三吉神社/, 'images/image-06.jpg'],[/函館八幡宮/, 'images/image-07.jpg'],
       [/元町教會群|八幡坂/, 'images/image-09.webp'],[/函館山展望台/, 'images/image-10.jpg'],
@@ -240,7 +252,7 @@
   const defaults={version:VERSION,tab:'trip',selectedDay:'d1212',days:initialDays,people:[],expenses:[],history:[],rate:0.218,rateUpdated:null,rateSource:'預設參考值；可更新線上匯率或手動修改',quickJpy:'',quickTwd:'',expenseDraft:null,dayDraft:null,savedAt:null};
   let state=loadState();
   function upgradeFirstNight(days){const day=days.find(d=>d.id==='d1212');if(!day)return;day.items=Array.isArray(day.items)?day.items:[];const additions=[{time:'19:00',name:'晚餐｜大門橫丁・龍鳳黃金鹽味拉麵',place:'大門橫丁',transport:'從函館站步行約 5 分鐘。大門橫丁聚集 20 多間小店；可試龍鳳招牌「黃金鹽味拉麵」，也可看現場座位選海鮮或關東煮。各店營業時間與公休日不同，當晚請以現場公告為準。',mapQuery:'Raamen Ryuuhou Daimon Yokocho Hakodate',image:'images/image-01.jpg'},{time:'備案',name:'風雪或抵達延誤｜函館站前 HAKOViVA',place:'函館站前',transport:'從函館站步行約 1 分鐘，室內用餐較不受風雪影響；有海鮮、成吉思汗等選擇。店家各自營業，抵達較晚時先確認當晚仍營業的店。',mapQuery:'HAKOViVA Hakodate',image:'images/image-02.webp'}];const old=day.items.findIndex(x=>x.name==='函館站／大門周邊晚餐與採買');if(old>=0)day.items.splice(old,1,...additions);else if(!day.items.some(x=>/大門橫丁|HAKOViVA/.test(x.name||'')))day.items.push(...additions);const main=day.items.find(x=>/大門橫丁/.test(x.name||'')),backup=day.items.find(x=>/HAKOViVA/.test(x.name||''));if(main&&!main.image)main.image=additions[0].image;if(backup&&!backup.image)backup.image=additions[1].image}
-  function loadState(){try{const raw=localStorage.getItem(STORE_KEY);if(!raw)return structuredClone(defaults);const obj=JSON.parse(raw);if(['1.0','1.1','1.2','1.3','1.4','1.5','1.6','1.7','1.8'].includes(obj.version)){const people=Array.isArray(obj.people)?obj.people:[],hasExpenses=Array.isArray(obj.expenses)&&obj.expenses.length>0,legacy=obj.version!==VERSION,days=Array.isArray(obj.days)?obj.days:structuredClone(initialDays);if(people.length===2&&((people[0]==='A'&&people[1]==='B')||(people[0]==='旅伴1'&&people[1]==='旅伴2'))&&!hasExpenses)people.splice(0,people.length);else if(people.length===2&&people[0]==='A'&&people[1]==='B')people.splice(0,2,'旅伴1','旅伴2');if(legacy){upgradeFirstNight(days);applyPdfItinerary(days)}localizeStoredImages(days);applyStayInfo(days);upgradeItineraryImages(days);return {...structuredClone(defaults),...obj,version:VERSION,days,people,expenses:Array.isArray(obj.expenses)?obj.expenses:[],history:Array.isArray(obj.history)?obj.history:[],dayDraft:legacy?null:obj.dayDraft||null}}return structuredClone(defaults)}catch(e){return structuredClone(defaults)}}
+  function loadState(){try{const raw=localStorage.getItem(STORE_KEY);if(!raw)return structuredClone(defaults);const obj=JSON.parse(raw);if(['1.0','1.1','1.2','1.3','1.4','1.5','1.6','1.7','1.8','1.9'].includes(obj.version)){const people=Array.isArray(obj.people)?obj.people:[],hasExpenses=Array.isArray(obj.expenses)&&obj.expenses.length>0,legacy=obj.version!==VERSION,days=Array.isArray(obj.days)?obj.days:structuredClone(initialDays);if(people.length===2&&((people[0]==='A'&&people[1]==='B')||(people[0]==='旅伴1'&&people[1]==='旅伴2'))&&!hasExpenses)people.splice(0,people.length);else if(people.length===2&&people[0]==='A'&&people[1]==='B')people.splice(0,2,'旅伴1','旅伴2');if(legacy){upgradeFirstNight(days);applyPdfItinerary(days)}localizeStoredImages(days);applyStayInfo(days);upgradeItineraryImages(days);return {...structuredClone(defaults),...obj,version:VERSION,days,people,expenses:Array.isArray(obj.expenses)?obj.expenses:[],history:Array.isArray(obj.history)?obj.history:[],dayDraft:legacy?null:obj.dayDraft||null}}return structuredClone(defaults)}catch(e){return structuredClone(defaults)}}
   function save(){state.version=VERSION;state.savedAt=new Date().toISOString();try{localStorage.setItem(STORE_KEY,JSON.stringify(state));setSaveIndicator(true);const el=document.getElementById('savedAtLabel');if(el)el.textContent=new Date(state.savedAt).toLocaleString('zh-TW')}catch(e){setSaveIndicator(false)}}
   let saveTimer;function queueSave(){setSaveIndicator('saving');clearTimeout(saveTimer);saveTimer=setTimeout(()=>save(),180)}
   function setSaveIndicator(v){const el=document.getElementById('saveState');if(!el)return;el.textContent=v==='saving'?'儲存中…':v?'💾 已儲存':'⚠️ 儲存失敗';el.style.background=v===false?'#f4e7e2':v==='saving'?'#f3eee2':'#e5ebe2'}
