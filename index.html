@@ -60,6 +60,24 @@
       <div id="itineraryView" class="screen-shot-target"></div>
       <div class="toolbar"><button class="btn secondary" id="addDayBtn">＋ 新增一天</button><button class="btn ghost" id="editDayBtn">編輯當日</button></div>
     </section>
+    <section id="page-souvenirs" class="page">
+      <div class="section-head"><div><h2>伴手禮採買</h2><p>依行程經過的地區整理，點選即可開啟 Google 地圖</p></div></div>
+      <div class="card"><h3>函館・大沼</h3>
+        <p><strong>函館朝市｜12/20 早上</strong><br>乾干貝、昆布、魷魚等海產乾貨；需冷藏的品項先問店家保冷方式。</p><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Hakodate+Morning+Market" target="_blank" rel="noopener">⌖ 函館朝市 Google 地圖</a>
+        <div class="divider"></div><p><strong>金森紅磚倉庫／札幌藥妝 金森倉庫店｜12/13、12/18</strong><br>逛港區伴手禮與藥妝；PDF 標示藥妝店約 09:30–19:00，出發前確認當日營業。</p><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Sapporo+Drug+Store+Kanemori+Red+Brick+Warehouse+Hakodate" target="_blank" rel="noopener">⌖ 金森紅磚倉庫／藥妝 Google 地圖</a>
+        <div class="divider"></div><p><strong>函館站周邊｜12/20 午前</strong><br>可補買函館與北海道點心、食品及車站限定商品，適合朝市後、搭機場巴士前採買。</p><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Hakodate+Station+Souvenir+Shops" target="_blank" rel="noopener">⌖ 函館站伴手禮 Google 地圖</a>
+        <div class="divider"></div><p><strong>函館機場國內線 2F｜12/20 15:00 後</strong><br>最後補買函館／北海道點心與海產；可找 SORA228、ANA FESTA、JAL PLAZA、ROYCE'。PDF 建議先在國內線 2F 採買，再依航空公司指示前往報到與托運。</p><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Hakodate+Airport+Domestic+Terminal+2F+Souvenir+Shops" target="_blank" rel="noopener">⌖ 函館機場國內線 2F Google 地圖</a>
+      </div>
+      <div class="card"><h3>青森</h3>
+        <p><strong>A-FACTORY／MACURE HOUSE｜12/18 11:30</strong><br>青森蘋果派、蘋果加工品、蘋果酒與在地特產，與當日行程順路。</p><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=A-FACTORY+MACURE+HOUSE+Aomori" target="_blank" rel="noopener">⌖ A-FACTORY／MACURE HOUSE Google 地圖</a>
+        <div class="divider"></div><p><strong>&LOVINA／BAKE&HARRY｜青森站旁</strong><br>蘋果派與費南雪；適合 12/18 出發前或 12/14 抵達青森後補買。</p><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=BAKE%26HARRY+%26LOVINA+Aomori" target="_blank" rel="noopener">⌖ BAKE&HARRY Google 地圖</a>
+      </div>
+      <div class="card"><h3>弘前・大沼</h3>
+        <p><strong>BOULANGERIE Four｜弘前蘋果派</strong><br>PDF 推薦的蘋果派店。店家公告週一公休，而 12/14 是週一；不要把它列為當天一定買得到的選項，建議改在青森 A-FACTORY 或 BAKE&HARRY 採買。</p><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=BOULANGERIE+Four+Hirosaki" target="_blank" rel="noopener">⌖ BOULANGERIE Four Google 地圖</a>
+        <div class="divider"></div><p><strong>沼之家｜大沼公園名物糰子</strong><br>12/19 大沼公園散步時可順路購買；糰子較適合當日食用，不宜當長途保存的伴手禮。</p><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Numaya+Dango+Onuma+Koen" target="_blank" rel="noopener">⌖ 沼之家 Google 地圖</a>
+      </div>
+      <p class="hint">店舖、營業時間與庫存可能變動；冷藏海產及生鮮食品請確認保存與搭機攜帶方式。</p>
+    </section>
     <section id="page-ledger" class="page">
       <div class="section-head"><div><h2>旅費記帳</h2><p>跨幣別換算，記下兩人代墊與分帳</p></div></div>
       <div class="card"><div id="balanceSummary" class="summary-grid"></div><div id="settlementBox" class="settlement-box" style="margin-top:12px"></div><button id="settleAllBtn" class="btn full" style="margin-top:8px">登記本次總結清</button><p class="hint">總結清會將目前所有未結清項目一併標記，並記錄時間。個別項目也可單獨結清。</p></div>
@@ -88,7 +106,7 @@
       <div class="footer-note">函青慢旅 · 祝旅途平安順心</div>
     </section>
   </main>
-  <nav class="bottom-nav" aria-label="主要分頁"><button class="nav-btn active" data-tab="trip"><span class="nav-icon">🗓</span>行程</button><button class="nav-btn" data-tab="ledger"><span class="nav-icon">🧾</span>記帳</button><button class="nav-btn" data-tab="rate"><span class="nav-icon">⇄</span>匯率</button><button class="nav-btn" data-tab="settings"><span class="nav-icon">⚙</span>設定</button></nav>
+  <nav class="bottom-nav" aria-label="主要分頁"><button class="nav-btn active" data-tab="trip"><span class="nav-icon">🗓</span>行程</button><button class="nav-btn" data-tab="souvenirs"><span class="nav-icon">🎁</span>伴手禮</button><button class="nav-btn" data-tab="ledger"><span class="nav-icon">🧾</span>記帳</button><button class="nav-btn" data-tab="rate"><span class="nav-icon">⇄</span>匯率</button><button class="nav-btn" data-tab="settings"><span class="nav-icon">⚙</span>設定</button></nav>
 </div>
 <div id="toast" class="toast"></div>
 <div id="modalBackdrop" class="modal-backdrop"><div class="modal"><div class="modal-head"><h3 id="modalTitle">編輯行程</h3><button id="closeModal" class="icon-btn" aria-label="關閉">✕</button></div><form id="dayForm"><input type="hidden" id="dayId"><div class="field"><label for="dayDate">日期</label><input id="dayDate" type="date" required></div><div class="field"><label for="dayName">行程標題</label><input id="dayName" required maxlength="60" placeholder="函館市區散步"></div><div class="field"><label for="dayMemo">當日提醒</label><textarea id="dayMemo" maxlength="300"></textarea></div><div class="field"><label>景點與行程（可逐項編輯）</label><div id="dayItemsEditor"></div><button type="button" id="addStopBtn" class="btn secondary tiny">＋ 加一個景點</button></div><div class="toolbar"><button type="submit" class="btn full">儲存行程</button><button type="button" id="deleteDayBtn" class="btn danger">刪除</button></div></form></div></div>
