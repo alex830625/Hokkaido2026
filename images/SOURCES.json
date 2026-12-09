@@ -199,10 +199,12 @@
     "note": "Official JR INN Hakodate lounge photo; different from the first stay room photo."
   },
   {
-    "url": "https://relabo.com/files/images/home/img_guide3.webp",
+    "url": "https://relabo.com/access/images/title_img.jpg",
     "file": "stay-relabo-exterior.webp",
-    "bytes": 23418,
-    "content_type": "image/webp"
+    "bytes": 108470,
+    "content_type": "image/webp",
+    "source_page": "https://relabo.com/access/",
+    "note": "Higher-resolution exterior photo from ReLabo official access page."
   },
   {
     "url": "https://aomori-tourism.com/lsc/api/photo/?src=8654",
@@ -223,5 +225,45 @@
     "bytes": 94232,
     "content_type": "image/jpeg",
     "note": "Photo listed on Tabelog for Kantaro Goryokaku Park; image hosted by Tabelog."
+  },
+  {
+    "url": "https://www.city.hirosaki.aomori.jp/city_promotion/media/snow4.jpg",
+    "file": "pdf/day14-hirosaki-castle.jpg",
+    "bytes": 174382,
+    "content_type": "image/jpeg",
+    "source_page": "https://www.city.hirosaki.aomori.jp/city_promotion/media/media/20141210.html",
+    "note": "Winter view of Hirosaki Castle; source is Hirosaki City promotion site."
+  },
+  {
+    "url": "https://prcdn.freetls.fastly.net/release_image/67262/120/67262-120-520fefb6435aa2c1beb270526d9ea6c0-1080x810.jpg?auto=webp&bg-color=fff&fit=bounds&format=jpeg&height=1350&quality=85%2C75&width=1950",
+    "file": "pdf/day15-oirase.jpg",
+    "bytes": 274788,
+    "content_type": "image/jpeg",
+    "source_page": "https://prtimes.jp/main/html/rd/p/000000120.000067262.html",
+    "note": "Winter photo published with the Towada-Oirase Tourism Organization green slow tour release."
+  },
+  {
+    "url": "https://tsutetsu.com/tsutetsu/wp-content/themes/tsugaru_tetsudo/lp2026/img/01-1.jpg",
+    "file": "pdf/day16-stove-train.jpg",
+    "bytes": 300356,
+    "content_type": "image/jpeg",
+    "source_page": "https://tsutetsu.com/lp",
+    "note": "Photo from Tsugaru Railway official Stove Train page."
+  },
+  {
+    "url": "https://tblg.k-img.com/restaurant/images/Rvw/282298/02ceaccd5545b9825cc53a3be91a6ab6.jpg",
+    "file": "pdf/day17-yakiniku.jpg",
+    "bytes": 201046,
+    "content_type": "image/jpeg",
+    "source_page": "https://tabelog.com/aomori/A0201/A020101/2007966/dtlphotolst/smp2/",
+    "note": "Restaurant interior photo listed on Tabelog."
+  },
+  {
+    "url": "https://aomori-tourism.com/lsc/upfile/articleDetail/0000/0832/832_1_l.jpg",
+    "file": "pdf/day18-utou-shrine.jpg",
+    "bytes": 428778,
+    "content_type": "image/jpeg",
+    "source_page": "https://aomori-tourism.com/tw/feature/detail_86.html",
+    "note": "Winter photo of Uto Shrine from the official Amazing AOMORI travel guide."
   }
 ]
