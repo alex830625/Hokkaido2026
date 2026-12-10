@@ -1,0 +1,207 @@
+rules_version = '2';
+
+// 函青慢旅 shared ledger rules.
+//
+// Access model:
+// - Exactly one trip document: trips/hokkaido2026.
+// - Only the owner Google account below can bootstrap (create) the trip.
+// - The owner sets trips/hokkaido2026.partnerEmail; only that Google account
+//   can then create its own members/{uid} document (role "partner").
+// - Only members can read/write people, expenses and history documents.
+// - Nobody can self-add without being the owner or the invited partner email.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null
+        && request.auth.token.email is string
+        && request.auth.token.email_verified == true;
+    }
+    function myEmail() { return request.auth.token.email.lower(); }
+    function isOwnerEmail() { return signedIn() && myEmail() == 'alex830625@gmail.com'; }
+    function tripPath() { return /databases/$(database)/documents/trips/hokkaido2026; }
+    function tripExists() { return exists(tripPath()); }
+    function trip() { return get(tripPath()).data; }
+    function memberPath() {
+      return /databases/$(database)/documents/trips/hokkaido2026/members/$(request.auth.uid);
+    }
+    function isMember() { return signedIn() && exists(memberPath()); }
+    function isOwnerMember() {
+      return isMember() && get(memberPath()).data.role == 'owner';
+    }
+    function isStr(v, maxLen) { return v is string && v.size() <= maxLen; }
+    function isNum(v) { return v is int || v is float; }
+
+    match /trips/hokkaido2026 {
+      // Owner may read before bootstrap (doc may not exist yet); the invited
+      // partner may read to discover the invitation; members may read.
+      allow get: if signedIn() && (
+        resource == null
+          ? isOwnerEmail()
+          : isMember() || isOwnerEmail()
+            || (resource.data.partnerEmail is string
+                && resource.data.partnerEmail == myEmail())
+      );
+      allow list: if false;
+
+      allow create: if isOwnerEmail()
+        && request.resource.data.keys().hasOnly(
+             ['ownerEmail', 'ownerUid', 'partnerEmail', 'schemaVersion', 'createdAt', 'updatedAt'])
+        && request.resource.data.ownerEmail == myEmail()
+        && request.resource.data.ownerUid == request.auth.uid
+        && (request.resource.data.partnerEmail == null
+            || isStr(request.resource.data.partnerEmail, 254))
+        && request.resource.data.schemaVersion == 1
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+
+      // Only the owner member may change the invited partner email.
+      allow update: if isOwnerMember()
+        && request.resource.data.keys().hasOnly(
+             ['ownerEmail', 'ownerUid', 'partnerEmail', 'schemaVersion', 'createdAt', 'updatedAt'])
+        && request.resource.data.ownerEmail == resource.data.ownerEmail
+        && request.resource.data.ownerUid == resource.data.ownerUid
+        && request.resource.data.schemaVersion == resource.data.schemaVersion
+        && request.resource.data.createdAt == resource.data.createdAt
+        && (request.resource.data.partnerEmail == null
+            || isStr(request.resource.data.partnerEmail, 254))
+        && request.resource.data.updatedAt == request.time;
+
+      allow delete: if false;
+
+      match /members/{uid} {
+        allow get, list: if isMember() || (signedIn() && uid == request.auth.uid);
+
+        // Bootstrap (owner) or join via partner-email allowlist. The document
+        // id must be the caller's uid and the stored email must be their own.
+        allow create: if signedIn()
+          && uid == request.auth.uid
+          && tripExists()
+          && request.resource.data.keys().hasOnly(['email', 'role', 'displayName', 'joinedAt'])
+          && request.resource.data.email == myEmail()
+          && isStr(request.resource.data.displayName, 80)
+          && request.resource.data.joinedAt == request.time
+          && (
+            (request.resource.data.role == 'owner'
+              && isOwnerEmail()
+              && trip().ownerUid == request.auth.uid)
+            ||
+            (request.resource.data.role == 'partner'
+              && trip().partnerEmail is string
+              && trip().partnerEmail == myEmail())
+          );
+
+        // Members may only refresh their own display name.
+        allow update: if signedIn()
+          && uid == request.auth.uid
+          && request.resource.data.keys().hasOnly(['email', 'role', 'displayName', 'joinedAt'])
+          && request.resource.data.email == resource.data.email
+          && request.resource.data.role == resource.data.role
+          && request.resource.data.joinedAt == resource.data.joinedAt
+          && isStr(request.resource.data.displayName, 80);
+
+        // Owner can remove the partner; partner can leave. Owner cannot be removed.
+        allow delete: if resource.data.role == 'partner'
+          && (isOwnerMember() || (signedIn() && uid == request.auth.uid));
+      }
+
+      match /people/{personId} {
+        allow read: if isMember();
+        allow create: if isMember()
+          && request.resource.data.keys().hasOnly(
+               ['name', 'order', 'createdBy', 'updatedBy', 'createdAt', 'updatedAt'])
+          && isStr(request.resource.data.name, 20)
+          && request.resource.data.name.size() >= 1
+          && request.resource.data.order is int
+          && request.resource.data.order >= 0 && request.resource.data.order <= 99
+          && request.resource.data.createdBy == request.auth.uid
+          && request.resource.data.updatedBy == request.auth.uid
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.updatedAt == request.time;
+        allow update: if isMember()
+          && request.resource.data.keys().hasOnly(
+               ['name', 'order', 'createdBy', 'updatedBy', 'createdAt', 'updatedAt'])
+          && isStr(request.resource.data.name, 20)
+          && request.resource.data.name.size() >= 1
+          && request.resource.data.order is int
+          && request.resource.data.order >= 0 && request.resource.data.order <= 99
+          && request.resource.data.createdBy == resource.data.createdBy
+          && request.resource.data.createdAt == resource.data.createdAt
+          && request.resource.data.updatedBy == request.auth.uid
+          && request.resource.data.updatedAt == request.time;
+        allow delete: if isMember();
+      }
+
+      match /expenses/{expenseId} {
+        function validExpense(d) {
+          return d.keys().hasOnly(
+              ['date', 'title', 'amount', 'currency', 'payerId', 'method',
+               'participantIds', 'splitMode', 'shares', 'memo', 'settled', 'rate',
+               'source', 'createdBy', 'updatedBy', 'createdAt', 'updatedAt'])
+            && isStr(d.date, 10)
+            && isStr(d.title, 60) && d.title.size() >= 1
+            && isNum(d.amount) && d.amount > 0 && d.amount < 1000000000
+            && (d.currency == 'JPY' || d.currency == 'TWD')
+            && isStr(d.payerId, 80) && d.payerId.size() >= 1
+            && isStr(d.method, 20)
+            && d.participantIds is list
+            && d.participantIds.size() >= 1 && d.participantIds.size() <= 6
+            && (d.splitMode == 'equal' || d.splitMode == 'custom')
+            && d.shares is list
+            && d.shares.size() >= 1 && d.shares.size() <= 6
+            && isStr(d.memo, 100)
+            && d.settled is bool
+            && isNum(d.rate) && d.rate > 0 && d.rate < 10
+            && (d.source == 'app' || d.source == 'local-import');
+        }
+        allow read: if isMember();
+        allow create: if isMember()
+          && validExpense(request.resource.data)
+          && request.resource.data.createdBy == request.auth.uid
+          && request.resource.data.updatedBy == request.auth.uid
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.updatedAt == request.time;
+        allow update: if isMember()
+          && validExpense(request.resource.data)
+          && request.resource.data.createdBy == resource.data.createdBy
+          && request.resource.data.createdAt == resource.data.createdAt
+          && request.resource.data.source == resource.data.source
+          && request.resource.data.updatedBy == request.auth.uid
+          && request.resource.data.updatedAt == request.time;
+        allow delete: if isMember();
+      }
+
+      match /history/{historyId} {
+        function validHistory(d) {
+          return d.keys().hasOnly(
+              ['at', 'title', 'transfers', 'source',
+               'createdBy', 'updatedBy', 'createdAt', 'updatedAt'])
+            && isStr(d.at, 40)
+            && isStr(d.title, 80)
+            && d.transfers is list && d.transfers.size() <= 12
+            && (d.source == 'app' || d.source == 'local-import');
+        }
+        allow read: if isMember();
+        allow create: if isMember()
+          && validHistory(request.resource.data)
+          && request.resource.data.createdBy == request.auth.uid
+          && request.resource.data.updatedBy == request.auth.uid
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.updatedAt == request.time;
+        allow update: if isMember()
+          && validHistory(request.resource.data)
+          && request.resource.data.createdBy == resource.data.createdBy
+          && request.resource.data.createdAt == resource.data.createdAt
+          && request.resource.data.source == resource.data.source
+          && request.resource.data.updatedBy == request.auth.uid
+          && request.resource.data.updatedAt == request.time;
+        allow delete: if isMember();
+      }
+    }
+
+    // Everything else is denied.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
